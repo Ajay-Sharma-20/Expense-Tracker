@@ -1,0 +1,69 @@
+# 💰 Expense Tracker Web Application
+
+A full-stack, responsive web application designed to help users log income, track daily expenses, and gain insights into their financial health through data visualizations and automated balance summaries.
+
+---
+
+## ✨ Features
+
+* **🔐 User Authentication:** Secure signup, login, and password hashing using **JWT** and **bcryptjs**.
+* **📊 Interactive Dashboard:** Live overview cards showing **Total Income**, **Total Expenses**, and **Net Balance**.
+* **💸 Full CRUD Operations:** Easily add, edit, view, and delete income or expense entries.
+* **📈 Data Visualization:** Interactive spending charts powered by **Recharts** categorized by expense type.
+* **🔎 Search & Filter:** Quick search and category filtering for all financial transactions.
+* **🎨 Modern UI/UX:** Styled using **Tailwind CSS** with smooth modal overlays and glassmorphic touches.
+
+---
+
+## 🛠️ Tech Stack
+
+### **Frontend**
+* **React.js** (Vite / CRA)
+* **Tailwind CSS** (Styling)
+* **Lucide React** (Icons)
+* **Recharts** (Data Visualization)
+* **Axios** (API Requests)
+
+### **Backend**
+* **Node.js** & **Express.js** (REST API)
+* **MySQL** (Relational Database)
+* **JSON Web Tokens (JWT)** (Authentication)
+* **bcryptjs** (Password Encryption)
+
+---
+
+## 📂 Project Structure
+
+```text
+expense-tracker/
+├── backend/
+│   ├── config/
+│   │   └── db.js            # MySQL connection pool
+│   ├── middleware/
+│   │   └── authMiddleware.js # JWT verification
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── transactionController.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── transactionRoutes.js
+│   ├── .env
+│   ├── server.js
+│   └── package.json
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── Navbar.jsx
+    │   │   ├── SummaryCards.jsx
+    │   │   ├── TransactionTable.jsx
+    │   │   ├── TransactionModal.jsx
+    │   │   └── ExpenseChart.jsx
+    │   ├── pages/
+    │   │   ├── Login.jsx
+    │   │   ├── Register.jsx
+    │   │   └── Dashboard.jsx
+    │   ├── services/
+    │   │   └── api.js
+    │   ├── App.jsx
+    │   └── main.jsx
+    └── package.json
