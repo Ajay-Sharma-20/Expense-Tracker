@@ -1,3 +1,4 @@
+
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
@@ -9,4 +10,15 @@ const pool = mysql.createPool({
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0
+});
+
+pool.getConnection()
+.then(Connection => {
+        console.log('Successfully connected to MySQL database.');
+        Connection.release();
 })
+.catch(err => {
+        console.error('Database connection failed:', err.message);
+});
+
+module.exports = pool;
