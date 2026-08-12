@@ -9,7 +9,7 @@ router.use(verifyToken);
 router.get('/', transactionController.getAllTransaction);
 router.post('/', transactionController.addTransaction);
 router.put('/:id', transactionController.updateTransaction);
-router.delete('/id:id', transactionController.deleteTransaction);
+router.delete('/:id', transactionController.deleteTransaction);
 
 
 module.exports = router;

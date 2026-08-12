@@ -9,10 +9,11 @@ exports.getAllTransaction = async (req, res) => {
                 );
 
                 const [totals] = await db.query(
-                        `SELECT
-                        SUM(CASE WHEN type = 'income' THEN amount ELSE - END) AS totalIncome,
-                        SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) AS totalExpense
-                        FROM transactions WHERE user_id = ?`, [userId]
+                        `SELECT 
+        COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END), 0) AS totalIncome,
+        COALESCE(SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END), 0) AS totalExpense
+       FROM transactions WHERE user_id = ?`,
+      [userId]
                 );
 
                 const totalIncome = parseFloat(totals[0].totalIncome || 0);
@@ -89,6 +90,6 @@ exports.deleteTransaction = async (req, res) => {
                 res.status(200).json({message: 'Transaction deleted successfully.'});
 
         } catch (error) {
-                res.status(500).json({message: 'Error deleting transaction', error: Error.message});
+                res.status(500).json({message: 'Error deleting transaction', error: error.message});
         }
 };
